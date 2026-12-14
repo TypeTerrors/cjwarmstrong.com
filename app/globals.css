@@ -21,6 +21,11 @@
 
 html {
   scroll-behavior: smooth;
+  /* The page container is narrower than the viewport on wide screens. */
+  background:
+    radial-gradient(circle at top left, rgba(146, 92, 45, 0.14), transparent 32rem),
+    radial-gradient(circle at bottom right, rgba(133, 111, 79, 0.18), transparent 36rem),
+    linear-gradient(180deg, #080909 0%, #050607 100%);
 }
 
 body {
@@ -30,10 +35,6 @@ body {
   max-width: 1488px;
   min-height: 100vh;
   margin: 0 auto;
-  background:
-    radial-gradient(circle at top left, rgba(146, 92, 45, 0.14), transparent 32rem),
-    radial-gradient(circle at bottom right, rgba(133, 111, 79, 0.18), transparent 36rem),
-    linear-gradient(180deg, #080909 0%, #050607 100%);
   color: var(--foreground);
   font-family: var(--font-sans), sans-serif;
 }
