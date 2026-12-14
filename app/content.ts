@@ -12,6 +12,9 @@ export const substackSubscribeUrl = "https://pneumanauts.substack.com/subscribe"
 export const bookStoreUrl =
   "https://shop.ecloguepress.com/products/pneumanauts";
 
+export const authorIntro =
+  "CJW Armstrong is a Canadian author and playwright living in Dublin, Ireland. He was born in Montreal, Quebec, and spent his first years growing up there before moving to the outskirts of Toronto, Ontario.";
+
 export const substackSections = {
   novel: "https://pneumanauts.substack.com/s/the-novel",
   fiction: "https://pneumanauts.substack.com/s/fiction",

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import {
+  authorIntro,
   bookStoreUrl,
   books,
   contactDetails,
@@ -147,27 +148,49 @@ export function SectionHeader({
 }
 
 export function HeroVisual() {
-  return <div aria-hidden="true" className="hero-visual" />;
+  return (
+    <Image
+      alt="Pneumanauts by CJW Armstrong on a rock. The cover shows headlights shining between giant teeth."
+      className="hero-visual"
+      height={925}
+      preload
+      src="/site-art/home-hero-stage.webp"
+      unoptimized
+      width={1700}
+    />
+  );
+}
+
+export function AuthorPortrait({ full = false }: { full?: boolean }) {
+  return (
+    <div className="portrait-frame">
+      <Image
+        alt="Portrait of CJW Armstrong"
+        className="portrait-image"
+        height={1280}
+        loading={full ? "eager" : "lazy"}
+        sizes={
+          full
+            ? "(max-width: 720px) min(100vw, 400px), min(44vw, 620px)"
+            : "(max-width: 720px) min(100vw, 400px), 340px"
+        }
+        src="/images/cjw-armstrong.jpg"
+        width={959}
+      />
+    </div>
+  );
 }
 
 export function AuthorPreview() {
   return (
     <section className="feature-panel feature-panel--author">
-      <div className="portrait-frame">
-        <Image
-          alt="Portrait of CJW Armstrong"
-          className="portrait-image"
-          height={1402}
-          src="/images/profile-pic.png"
-          width={1122}
-        />
-      </div>
+      <AuthorPortrait />
 
       <div className="author-copy">
         <SectionHeader
           eyebrow="About the author"
           title="Science fiction, theology, and the strange edges of wonder"
-          description="CJW Armstrong writes The Pneumanaut, a Substack publication about theological odysseys into deep cosmological questions, alongside fiction and notes on his debut novel."
+          description={authorIntro}
         />
         <Link className="button button--ghost" href="/about">
           Read more about CJW
