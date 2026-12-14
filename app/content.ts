@@ -1,3 +1,6 @@
+import eclogueCover from "./buy/pneumanauts-eclogue.webp";
+import victoriousHermitCover from "./buy/pneumanauts-victorious-hermit.webp";
+
 export const navigation = [
   { href: "/", label: "Home" },
   { href: "/books", label: "Books" },
@@ -15,22 +18,14 @@ export const purchaseOptions = [
     edition: "New edition",
     href: "https://www.victorioushermitbooks.com/product-page/pneumanauts",
     action: "Pre-order",
-    cover: {
-      src: "/images/pneumanauts-victorious-hermit.jpg",
-      width: 752,
-      height: 1280,
-    },
+    cover: victoriousHermitCover,
   },
   {
     publisher: "Eclogue Press",
     edition: "Original edition",
     href: "https://shop.ecloguepress.com/products/pneumanauts",
     action: "Buy now",
-    cover: {
-      src: "/images/pneumanauts-cover-small.png",
-      width: 1000,
-      height: 1500,
-    },
+    cover: eclogueCover,
   },
 ] as const;
 

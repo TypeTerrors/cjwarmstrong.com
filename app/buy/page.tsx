@@ -33,12 +33,7 @@ export default function BuyPage() {
               rel="noreferrer"
             >
               <span className={styles.book}>
-                <Image
-                  {...cover}
-                  alt=""
-                  sizes="(max-width: 480px) 34vw, 220px"
-                  loading="eager"
-                />
+                <Image src={cover} alt="" unoptimized loading="eager" />
               </span>
               <div className={styles.details}>
                 <p className={styles.edition}>{edition}</p>
