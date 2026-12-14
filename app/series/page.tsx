@@ -26,7 +26,7 @@ export default function SeriesPage() {
           {series.map((entry) => (
             <article className="series-card" key={entry.title}>
               <p>{entry.title}</p>
-              <h3>{entry.stage}</h3>
+              <h2>{entry.stage}</h2>
               <p>{entry.summary}</p>
               <a
                 className="text-link"

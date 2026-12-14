@@ -19,7 +19,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  VERCEL_CLI_VERSION: 55.0.0
+  VERCEL_CLI_VERSION: 69.2.0
 
 jobs:
   deploy-preview:
