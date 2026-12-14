@@ -4,7 +4,6 @@ import type { CSSProperties, ReactNode } from "react";
 import { MobileMenu } from "./mobile-menu";
 import {
   authorIntro,
-  bookStoreUrl,
   books,
   contactDetails,
   mailingListBenefits,
@@ -51,16 +50,15 @@ export function SiteShell({ children, currentPath }: SiteShellProps) {
           </nav>
 
           <div className="site-header__actions">
-            <a
-              aria-label="Buy the book Pneumanauts from Eclogue Press"
+            <Link
+              aria-label="Buy the book Pneumanauts"
+              aria-current={currentPath === "/buy" ? "page" : undefined}
               className="header-buy-link"
-              href={bookStoreUrl}
-              rel="noreferrer"
-              target="_blank"
+              href="/buy"
             >
               <span className="header-buy-link__desktop">Buy the book</span>
               <span className="header-buy-link__mobile">Buy</span>
-            </a>
+            </Link>
 
             <div className="site-socials" role="group" aria-label="Publication links">
               <a
@@ -94,14 +92,9 @@ export function SiteShell({ children, currentPath }: SiteShellProps) {
                   {item.label}
                 </Link>
               ))}
-              <a
-                className="site-mobile-nav__buy"
-                href={bookStoreUrl}
-                rel="noreferrer"
-                target="_blank"
-              >
+              <Link className="site-mobile-nav__buy" href="/buy">
                 Buy Pneumanauts
-              </a>
+              </Link>
             </nav>
           </MobileMenu>
         </header>
@@ -111,14 +104,9 @@ export function SiteShell({ children, currentPath }: SiteShellProps) {
         <footer className="site-footer">
           <p>© 2026 CJW Armstrong</p>
           <div>
-            <a
-              className="site-footer__buy"
-              href={bookStoreUrl}
-              rel="noreferrer"
-              target="_blank"
-            >
+            <Link className="site-footer__buy" href="/buy">
               Buy Pneumanauts
-            </a>
+            </Link>
             <Link href="/privacy-policy">Privacy Policy</Link>
             <Link href="/terms-of-use">Terms of Use</Link>
           </div>

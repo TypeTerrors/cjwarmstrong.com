@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { bookStoreUrl, featuredRelease } from "./content";
+import { featuredRelease } from "./content";
 import { createPageMetadata } from "./metadata";
 import {
   AuthorPreview,
@@ -28,15 +28,9 @@ export default function HomePage() {
           <p className="hero-description">{featuredRelease.summary}</p>
 
           <div className="hero-actions">
-            <a
-              aria-label="Buy Pneumanauts from Eclogue Press"
-              className="button button--purchase"
-              href={bookStoreUrl}
-              rel="noreferrer"
-              target="_blank"
-            >
+            <Link className="button button--purchase" href="/buy">
               Buy Pneumanauts
-            </a>
+            </Link>
             <Link className="button button--ghost" href="/books">
               Explore the work
             </Link>

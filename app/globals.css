@@ -203,6 +203,7 @@ button {
     transform 180ms ease;
 }
 
+.header-buy-link[aria-current="page"],
 .header-buy-link:hover {
   border-color: rgba(240, 177, 123, 0.72);
   background: rgba(214, 154, 109, 0.08);
@@ -473,7 +474,7 @@ button {
 }
 
 .button--purchase::after {
-  content: "\2197";
+  content: "\2192";
   margin-left: 12px;
   font-size: 1rem;
   line-height: 1;

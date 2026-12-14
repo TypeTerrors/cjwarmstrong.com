@@ -6,6 +6,7 @@ const siteUrl = (
 
 const routes = [
   { path: "/", priority: 1 },
+  { path: "/buy", priority: 0.8 },
   { path: "/about", priority: 0.8 },
   { path: "/books", priority: 0.8 },
   { path: "/series", priority: 0.7 },
