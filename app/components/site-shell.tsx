@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import { MobileMenu } from "./mobile-menu";
 import {
   authorIntro,
   bookStoreUrl,
@@ -51,7 +52,7 @@ export function SiteShell({ children, currentPath }: SiteShellProps) {
 
           <div className="site-header__actions">
             <a
-              aria-label="Buy Pneumanauts from Eclogue Press"
+              aria-label="Buy the book Pneumanauts from Eclogue Press"
               className="header-buy-link"
               href={bookStoreUrl}
               rel="noreferrer"
@@ -61,7 +62,7 @@ export function SiteShell({ children, currentPath }: SiteShellProps) {
               <span className="header-buy-link__mobile">Buy</span>
             </a>
 
-            <div className="site-socials" aria-label="Publication links">
+            <div className="site-socials" role="group" aria-label="Publication links">
               <a
                 aria-label="Read The Pneumanaut on Substack"
                 className="site-socials__substack"
@@ -76,7 +77,7 @@ export function SiteShell({ children, currentPath }: SiteShellProps) {
                 </span>
               </a>
               <a
-                aria-label="Subscribe to The Pneumanaut on Substack"
+                aria-label="ML — Subscribe to The Pneumanaut on Substack"
                 href={substackSubscribeUrl}
                 rel="noreferrer"
                 target="_blank"
@@ -86,12 +87,7 @@ export function SiteShell({ children, currentPath }: SiteShellProps) {
             </div>
           </div>
 
-          <details className="site-mobile-nav">
-            <summary aria-label="Open navigation">
-              <span />
-              <span />
-              <span />
-            </summary>
+          <MobileMenu>
             <nav aria-label="Mobile">
               {navigation.map((item) => (
                 <Link href={item.href} key={item.href}>
@@ -107,7 +103,7 @@ export function SiteShell({ children, currentPath }: SiteShellProps) {
                 Buy Pneumanauts
               </a>
             </nav>
-          </details>
+          </MobileMenu>
         </header>
 
         {children}
@@ -299,7 +295,7 @@ export function BooksList({ items = books }: BooksListProps) {
           </div>
           <div className="list-card__copy">
             <p>{book.collection}</p>
-            <h3>{book.title}</h3>
+            <h2>{book.title}</h2>
             <p>{book.summary}</p>
             <div className="list-card__actions">
               <a

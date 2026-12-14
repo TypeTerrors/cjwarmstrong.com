@@ -56,7 +56,7 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
       </section>
 
       <section className="feature-panel">
-        <div className="tab-row" aria-label="Book categories">
+        <nav className="tab-row" aria-label="Book categories">
           {filters.map((filter) => (
             <Link
               aria-current={activeFilter === filter.key ? "page" : undefined}
@@ -71,7 +71,7 @@ export default async function BooksPage({ searchParams }: BooksPageProps) {
               {filter.label}
             </Link>
           ))}
-        </div>
+        </nav>
 
         <BooksList items={visibleBooks} />
       </section>
