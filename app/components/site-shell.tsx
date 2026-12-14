@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import { MobileMenu } from "./mobile-menu";
 import {
-  bookStoreUrl,
+  authorIntro,
   books,
   contactDetails,
   mailingListBenefits,
@@ -49,18 +50,17 @@ export function SiteShell({ children, currentPath }: SiteShellProps) {
           </nav>
 
           <div className="site-header__actions">
-            <a
-              aria-label="Buy Pneumanauts from Eclogue Press"
+            <Link
+              aria-label="Buy the book Pneumanauts"
+              aria-current={currentPath === "/buy" ? "page" : undefined}
               className="header-buy-link"
-              href={bookStoreUrl}
-              rel="noreferrer"
-              target="_blank"
+              href="/buy"
             >
               <span className="header-buy-link__desktop">Buy the book</span>
               <span className="header-buy-link__mobile">Buy</span>
-            </a>
+            </Link>
 
-            <div className="site-socials" aria-label="Publication links">
+            <div className="site-socials" role="group" aria-label="Publication links">
               <a
                 aria-label="Read The Pneumanaut on Substack"
                 className="site-socials__substack"
@@ -75,7 +75,7 @@ export function SiteShell({ children, currentPath }: SiteShellProps) {
                 </span>
               </a>
               <a
-                aria-label="Subscribe to The Pneumanaut on Substack"
+                aria-label="ML — Subscribe to The Pneumanaut on Substack"
                 href={substackSubscribeUrl}
                 rel="noreferrer"
                 target="_blank"
@@ -85,28 +85,18 @@ export function SiteShell({ children, currentPath }: SiteShellProps) {
             </div>
           </div>
 
-          <details className="site-mobile-nav">
-            <summary aria-label="Open navigation">
-              <span />
-              <span />
-              <span />
-            </summary>
+          <MobileMenu>
             <nav aria-label="Mobile">
               {navigation.map((item) => (
                 <Link href={item.href} key={item.href}>
                   {item.label}
                 </Link>
               ))}
-              <a
-                className="site-mobile-nav__buy"
-                href={bookStoreUrl}
-                rel="noreferrer"
-                target="_blank"
-              >
+              <Link className="site-mobile-nav__buy" href="/buy">
                 Buy Pneumanauts
-              </a>
+              </Link>
             </nav>
-          </details>
+          </MobileMenu>
         </header>
 
         {children}
@@ -114,14 +104,9 @@ export function SiteShell({ children, currentPath }: SiteShellProps) {
         <footer className="site-footer">
           <p>© 2026 CJW Armstrong</p>
           <div>
-            <a
-              className="site-footer__buy"
-              href={bookStoreUrl}
-              rel="noreferrer"
-              target="_blank"
-            >
+            <Link className="site-footer__buy" href="/buy">
               Buy Pneumanauts
-            </a>
+            </Link>
             <Link href="/privacy-policy">Privacy Policy</Link>
             <Link href="/terms-of-use">Terms of Use</Link>
           </div>
@@ -147,27 +132,49 @@ export function SectionHeader({
 }
 
 export function HeroVisual() {
-  return <div aria-hidden="true" className="hero-visual" />;
+  return (
+    <Image
+      alt="Pneumanauts by CJW Armstrong on a rock. The cover shows headlights shining between giant teeth."
+      className="hero-visual"
+      height={925}
+      preload
+      src="/site-art/home-hero-stage.webp"
+      unoptimized
+      width={1700}
+    />
+  );
+}
+
+export function AuthorPortrait({ full = false }: { full?: boolean }) {
+  return (
+    <div className="portrait-frame">
+      <Image
+        alt="Portrait of CJW Armstrong"
+        className="portrait-image"
+        height={1280}
+        loading={full ? "eager" : "lazy"}
+        sizes={
+          full
+            ? "(max-width: 720px) min(100vw, 400px), min(44vw, 620px)"
+            : "(max-width: 720px) min(100vw, 400px), 340px"
+        }
+        src="/images/cjw-armstrong.jpg"
+        width={959}
+      />
+    </div>
+  );
 }
 
 export function AuthorPreview() {
   return (
     <section className="feature-panel feature-panel--author">
-      <div className="portrait-frame">
-        <Image
-          alt="Portrait of CJW Armstrong"
-          className="portrait-image"
-          height={1402}
-          src="/images/profile-pic.png"
-          width={1122}
-        />
-      </div>
+      <AuthorPortrait />
 
       <div className="author-copy">
         <SectionHeader
           eyebrow="About the author"
           title="Science fiction, theology, and the strange edges of wonder"
-          description="CJW Armstrong writes The Pneumanaut, a Substack publication about theological odysseys into deep cosmological questions, alongside fiction and notes on his debut novel."
+          description={authorIntro}
         />
         <Link className="button button--ghost" href="/about">
           Read more about CJW
@@ -276,7 +283,7 @@ export function BooksList({ items = books }: BooksListProps) {
           </div>
           <div className="list-card__copy">
             <p>{book.collection}</p>
-            <h3>{book.title}</h3>
+            <h2>{book.title}</h2>
             <p>{book.summary}</p>
             <div className="list-card__actions">
               <a

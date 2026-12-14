@@ -1,12 +1,11 @@
-import Image from "next/image";
-import { substackUrl } from "../content";
-import { SectionHeader, SiteShell } from "../components/site-shell";
+import { authorIntro, substackUrl } from "../content";
+import { AuthorPortrait, SectionHeader, SiteShell } from "../components/site-shell";
 import { createPageMetadata } from "../metadata";
 
 export const metadata = createPageMetadata({
   title: "About",
   description:
-    "Learn about CJW Armstrong, author of Pneumanauts and writer of The Pneumanaut.",
+    "CJW Armstrong is a Canadian author and playwright living in Dublin, Ireland. Read about the church, pulp science fiction, and quantum questions that shape his writing.",
   path: "/about",
 });
 
@@ -14,36 +13,48 @@ export default function AboutPage() {
   return (
     <SiteShell currentPath="/about">
       <section className="about-layout">
-        <div className="portrait-frame portrait-frame--tall">
-          <Image
-            alt="Portrait of CJW Armstrong"
-            className="portrait-image"
-            height={1402}
-            loading="eager"
-            src="/images/profile-pic.png"
-            width={1122}
-          />
-        </div>
+        <AuthorPortrait full />
 
         <div className="about-layout__copy">
           <SectionHeader
             as="h1"
             eyebrow="About the author"
-            title="CJW Armstrong writes The Pneumanaut"
-            description="His work moves between science fiction, theology, cosmology, myth, games, music, and the spiritual questions that keep pulling those worlds together."
+            title="CJW Armstrong"
+            description={authorIntro}
           />
 
-          <div className="about-columns">
+          <div className="author-bio">
             <p>
-              CJW&apos;s debut novel, Pneumanauts, is being published by Eclogue
-              Press. On Substack, he writes about the novel&apos;s origins,
-              influences, soundtrack, and publication journey.
+              The son of a pastor, church life has always been the backdrop to
+              Armstrong’s formative experiences. People say that pastor’s kids
+              turn out only one of two ways—either becoming a pastor themselves,
+              or swearing off religion completely. Armstrong has always navigated
+              a strange liminal space between these two. It’s never been easy,
+              but it has afforded him a unique perspective on all things
+              ‘worldly’ and otherwise, something which he often explores in his
+              writing.
             </p>
             <p>
-              The Pneumanaut also gathers his essays and fiction: speculative
-              stories, cosmic theology, black holes, alien life, video games,
-              heavy psych, and the question of what the sacred might look like
-              in a stranger universe.
+              For basically his entire life, Armstrong has been drawn to the
+              strange and obscure. It might have something to do with all the
+              Golden Age pulp science fiction he picked up from the thrift
+              stores when he was younger, mesmerized by the vintage artwork.
+              It might have been all the ’90s anime and video games he consumed
+              as an impressionable and oftentimes lonesome youngster. Whatever
+              the case, he maintains that the world is so much weirder than any
+              of us give it credit for—one only has to take a quick dip into the
+              world of quantum mechanics, for instance, to get a sense of how
+              wobbly reality can be—and that the stories we tell one another
+              ought to reckon with that uncomfortable truth.
+            </p>
+            <p>
+              These days, when he isn’t busy crafting tales that do precisely
+              that, he’s most likely spending time with his lovely family,
+              petting his lovely cat, or enjoying a lovely cup of dark roast
+              coffee. And probably puzzling over whether human consciousness
+              really does collapse the wavefunction and render the fundamental
+              indeterminacy of the quantum world into a parsable state that we
+              perceive as ‘reality’.
             </p>
           </div>
 

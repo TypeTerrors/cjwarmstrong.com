@@ -1,3 +1,6 @@
+import eclogueCover from "./buy/pneumanauts-eclogue.webp";
+import victoriousHermitCover from "./buy/pneumanauts-victorious-hermit.webp";
+
 export const navigation = [
   { href: "/", label: "Home" },
   { href: "/books", label: "Books" },
@@ -9,8 +12,25 @@ export const navigation = [
 
 export const substackUrl = "https://pneumanauts.substack.com/";
 export const substackSubscribeUrl = "https://pneumanauts.substack.com/subscribe";
-export const bookStoreUrl =
-  "https://shop.ecloguepress.com/products/pneumanauts";
+export const purchaseOptions = [
+  {
+    publisher: "Victorious Hermit Books",
+    edition: "New edition",
+    href: "https://www.victorioushermitbooks.com/product-page/pneumanauts",
+    action: "Buy now",
+    cover: victoriousHermitCover,
+  },
+  {
+    publisher: "Eclogue Press",
+    edition: "Original edition",
+    href: "https://shop.ecloguepress.com/products/pneumanauts",
+    action: "Buy now",
+    cover: eclogueCover,
+  },
+] as const;
+
+export const authorIntro =
+  "CJW Armstrong is a Canadian author and playwright living in Dublin, Ireland. He was born in Montreal, Quebec, and spent his first years growing up there before moving to the outskirts of Toronto, Ontario.";
 
 export const substackSections = {
   novel: "https://pneumanauts.substack.com/s/the-novel",
@@ -39,7 +59,7 @@ export const featuredRelease = {
   subtitle:
     "A speculative road story about spirit-seekers, stoner-doom mythology, and the hunger for meaning.",
   summary:
-    "CJW Armstrong's debut novel is being published by Eclogue Press, with essays, fiction, and behind-the-book notes gathered at The Pneumanaut on Substack.",
+    "Choose an edition from Victorious Hermit Books or Eclogue Press. For essays, fiction, and notes on the novel, visit CJW Armstrong’s Substack, The Pneumanaut.",
 };
 
 export const books = [
@@ -136,7 +156,7 @@ export const contactDetails = [
   },
   {
     label: "Debut novel",
-    value: "Pneumanauts, published by Eclogue Press",
+    value: "Pneumanauts, from Victorious Hermit Books and Eclogue Press",
   },
   {
     label: "Updates",

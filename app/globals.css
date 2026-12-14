@@ -21,15 +21,20 @@
 
 html {
   scroll-behavior: smooth;
-}
-
-body {
-  min-height: 100vh;
-  margin: 0;
+  /* The page container is narrower than the viewport on wide screens. */
   background:
     radial-gradient(circle at top left, rgba(146, 92, 45, 0.14), transparent 32rem),
     radial-gradient(circle at bottom right, rgba(133, 111, 79, 0.18), transparent 36rem),
     linear-gradient(180deg, #080909 0%, #050607 100%);
+}
+
+body {
+  /* Match the widest frame plus its two desktop gutters. Layout thresholds
+     follow the reader’s text size, including custom browser defaults. */
+  container: page / inline-size;
+  max-width: 1488px;
+  min-height: 100vh;
+  margin: 0 auto;
   color: var(--foreground);
   font-family: var(--font-sans), sans-serif;
 }
@@ -70,6 +75,7 @@ button {
 }
 
 .site-frame {
+  overflow-wrap: anywhere;
   position: relative;
   max-width: 1440px;
   margin: 0 auto;
@@ -119,9 +125,11 @@ button {
 .section-title,
 .hero-title,
 .book-card__copy h3,
-.list-card__copy h3,
-.series-card h3 {
+.list-card__copy h2,
+.series-card h2 {
   font-family: var(--font-display), sans-serif;
+  /* Preserve the display font’s advance width during fallback. */
+  font-size-adjust: ch-width 0.4;
   letter-spacing: 0.04em;
 }
 
@@ -195,6 +203,7 @@ button {
     transform 180ms ease;
 }
 
+.header-buy-link[aria-current="page"],
 .header-buy-link:hover {
   border-color: rgba(240, 177, 123, 0.72);
   background: rgba(214, 154, 109, 0.08);
@@ -294,7 +303,7 @@ button {
   right: 0;
   z-index: 30;
   display: grid;
-  min-width: 220px;
+  width: min(16rem, 100vw - 36px);
   padding: 14px;
   border: 1px solid var(--line-strong);
   border-radius: 18px;
@@ -333,9 +342,7 @@ button {
   grid-template-columns: minmax(0, 1fr) minmax(420px, 0.92fr);
   align-items: center;
   min-height: 690px;
-  background:
-    linear-gradient(90deg, rgba(8, 10, 12, 0.24) 0%, rgba(8, 10, 12, 0.1) 47%, rgba(8, 10, 12, 0.24) 100%),
-    url("/site-art/home-hero-stage.webp") center / cover no-repeat;
+  background: #07090b;
 }
 
 .hero-grid::before {
@@ -344,9 +351,9 @@ button {
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(7, 9, 11, 0.56) 0%,
-    rgba(7, 9, 11, 0.38) 42%,
-    rgba(7, 9, 11, 0.08) 100%
+    rgba(7, 9, 11, 0.66) 0%,
+    rgba(7, 9, 11, 0.44) 42%,
+    transparent 68%
   );
   z-index: -1;
 }
@@ -368,8 +375,9 @@ button {
 
 .hero-title {
   margin: 0;
-  max-width: 10ch;
-  font-size: clamp(4.4rem, 9vw, 8.7rem);
+  width: max-content;
+  max-width: 55cqi;
+  font-size: min(9vw, 8.7rem, 140px);
   line-height: 0.84;
   text-transform: uppercase;
 }
@@ -417,6 +425,11 @@ button {
   font-size: 1rem;
 }
 
+.hero-description,
+.mailing-layout__hero .section-description {
+  color: #e2d5bf;
+}
+
 .hero-actions,
 .list-card__actions,
 .site-footer div {
@@ -461,7 +474,7 @@ button {
 }
 
 .button--purchase::after {
-  content: "\2197";
+  content: "\2192";
   margin-left: 12px;
   font-size: 1rem;
   line-height: 1;
@@ -494,9 +507,15 @@ button {
 }
 
 .hero-visual {
-  position: relative;
-  min-height: 560px;
-  padding: 26px;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  max-height: min(79cqi, max(690px, 62cqi));
+  margin-block: auto;
+  object-fit: cover;
+  object-position: 80% center;
 }
 
 .page-hero__art {
@@ -524,22 +543,16 @@ button {
 }
 
 .portrait-frame {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 0.78;
+  width: 100%;
+  align-self: center;
   border: 1px solid var(--line);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent);
 }
 
-.portrait-frame--tall {
-  aspect-ratio: 0.74;
-}
-
 .portrait-image {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 28%;
+  height: auto;
 }
 
 .author-copy {
@@ -573,7 +586,7 @@ button {
 .quote-panel--mountain,
 .quote-banner--mountain {
   background:
-    linear-gradient(135deg, rgba(9, 11, 14, 0.08), rgba(9, 11, 14, 0.58)),
+    linear-gradient(135deg, rgba(9, 11, 14, 0.66), rgba(9, 11, 14, 0.78)),
     url("/site-art/quote-mountain.webp") center 72% / cover no-repeat,
     rgba(11, 13, 15, 0.88);
 }
@@ -685,6 +698,7 @@ button {
 }
 
 .book-card__copy {
+  container-type: inline-size;
   padding: 0 4px 6px;
 }
 
@@ -704,8 +718,8 @@ button {
 }
 
 .book-card__copy h3,
-.list-card__copy h3,
-.series-card h3 {
+.list-card__copy h2,
+.series-card h2 {
   margin: 12px 0 0;
   font-size: 3rem;
   line-height: 0.94;
@@ -730,7 +744,7 @@ button {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(8, 10, 12, 0.28), rgba(8, 10, 12, 0.04)),
+    linear-gradient(90deg, rgba(8, 10, 12, 0.46), rgba(8, 10, 12, 0.18)),
     url("/site-art/signup-galaxy.webp") center / cover no-repeat;
   opacity: 0.94;
   z-index: -1;
@@ -917,26 +931,30 @@ button {
 
 .about-layout {
   grid-template-columns: minmax(300px, 0.86fr) minmax(0, 1fr);
-  align-items: stretch;
 }
 
-.about-layout__copy {
+.about-layout .portrait-frame {
+  align-self: start;
+  margin-top: 38px;
+}
+
+.about-layout .section-copy,
+.about-layout .section-description {
+  max-width: none;
+}
+
+.about-layout .section-description {
+  color: var(--foreground);
+}
+
+.about-layout__copy .button {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 28px;
 }
 
-.about-columns {
-  display: grid;
-  gap: 18px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.about-columns p {
-  margin: 0;
-  line-height: 1.9;
-  color: var(--muted-soft);
+.author-bio p {
+  margin: 20px 0;
+  line-height: 1.75;
+  color: var(--muted);
 }
 
 .quote-banner {
@@ -1029,7 +1047,7 @@ button {
   padding: 36px;
   border: 1px solid var(--line);
   background:
-    linear-gradient(135deg, rgba(8, 10, 12, 0.36), rgba(8, 10, 12, 0.84)),
+    linear-gradient(135deg, rgba(8, 10, 12, 0.68), rgba(8, 10, 12, 0.88)),
     url("/site-art/signup-galaxy.webp") left center / cover no-repeat;
 }
 
@@ -1041,10 +1059,8 @@ button {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-@media (max-width: 1120px) {
-  .hero-grid,
+@container page (max-width: 70rem) {
   .page-hero,
-  .about-layout,
   .contact-layout,
   .signup-band {
     grid-template-columns: 1fr;
@@ -1060,7 +1076,7 @@ button {
   }
 
   .site-brand {
-    font-size: clamp(1.7rem, 3.4vw, 2.25rem);
+    font-size: min(clamp(1.7rem, 3.4vw, 2.25rem), 9vw);
   }
 
   .site-nav,
@@ -1096,7 +1112,7 @@ button {
 
   .site-mobile-nav summary {
     width: 36px;
-    height: 22px;
+    height: 32px;
   }
 
   .site-mobile-nav nav {
@@ -1119,12 +1135,29 @@ button {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .hero-visual {
-    display: none;
+  .hero-grid {
+    grid-template-columns: 54% 1fr;
+    min-height: auto;
+    padding-block: 40px;
+    gap: 0;
   }
 
-  .hero-grid {
-    min-height: auto;
+  .hero-title {
+    font-size: 8.1cqi;
+  }
+
+  .hero-visual {
+    object-position: 86% center;
+  }
+
+  .about-layout {
+    display: flow-root;
+  }
+
+  .about-layout .portrait-frame {
+    float: left;
+    width: 43%;
+    margin: 0 32px 18px 0;
   }
 
   .signup-band::before {
@@ -1141,7 +1174,7 @@ button {
   }
 }
 
-@media (max-width: 960px) {
+@container page (max-width: 60rem) {
   .site-shell {
     padding: 16px;
   }
@@ -1164,8 +1197,25 @@ button {
     padding-bottom: 14px;
   }
 
+  .hero-grid {
+    grid-template-columns: 51% 1fr;
+    padding-block: 32px;
+  }
+
+  .hero-visual {
+    object-position: 82% center;
+  }
+
+  .hero-subtitle {
+    font-size: 1.4rem;
+  }
+
+  .hero-actions {
+    margin-top: 24px;
+  }
+
   .feature-panel--author {
-    grid-template-columns: 1fr;
+    grid-template-columns: 38% minmax(0, 1fr);
   }
 
   .panel-heading,
@@ -1178,13 +1228,12 @@ button {
     grid-template-columns: 1fr;
   }
 
-  .about-columns,
   .form-grid {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 720px) {
+@container page (max-width: 45rem) {
   .site-shell {
     padding: 0;
   }
@@ -1209,37 +1258,59 @@ button {
   }
 
   .hero-grid {
-    min-height: auto;
-    background:
-      linear-gradient(90deg, rgba(7, 9, 11, 0.78) 0%, rgba(7, 9, 11, 0.48) 54%, rgba(7, 9, 11, 0.18) 100%),
-      url("/site-art/home-hero-stage.webp") 62% center / cover no-repeat;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 0 36px;
   }
 
   .hero-grid::before {
-    background: linear-gradient(
-      90deg,
-      rgba(7, 9, 11, 0.82) 0%,
-      rgba(7, 9, 11, 0.66) 48%,
-      rgba(7, 9, 11, 0.24) 100%
-    );
-  }
-
-  .hero-title {
-    max-width: 8ch;
-    font-size: clamp(3.4rem, 16vw, 5.8rem);
-  }
-
-  .hero-visual {
     display: none;
   }
 
+  .hero-copy {
+    max-width: 860px;
+    margin: 0 18px;
+  }
+
+  .hero-title {
+    max-width: 100%;
+    font-size: min(clamp(3.4rem, 16vw, 5.8rem), (100cqi - 36px) / 5.9, 142px);
+  }
+
+  .hero-visual {
+    position: static;
+    grid-row: 1;
+    height: max(clamp(280px, 84vw, 400px), 54.42cqi);
+    max-height: none;
+    object-position: right center;
+    mask-image: linear-gradient(black 86%, transparent);
+  }
+
+  .about-layout {
+    padding-block: 32px;
+  }
+
+  .feature-panel--author {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portrait-frame,
+  .about-layout .portrait-frame {
+    float: none;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .about-layout .portrait-frame {
+    margin-bottom: 32px;
+  }
+
   .book-card__copy h3,
-  .list-card__copy h3,
+  .list-card__copy h2,
   .section-title {
     font-size: clamp(2.2rem, 10vw, 3.6rem);
   }
 
-  .hero-subtitle,
   .quote-panel p,
   .quote-banner p {
     font-size: 1.4rem;
@@ -1260,5 +1331,16 @@ button {
   .button,
   .signup-form input {
     width: 100%;
+  }
+}
+
+/* Keep long titles like “Extraterrestrial” inside their own column. */
+.book-card__copy h3 {
+  font-size: clamp(1.5rem, 15cqi, 3rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

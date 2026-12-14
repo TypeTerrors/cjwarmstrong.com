@@ -1,0 +1,238 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(2.5rem, 3.4cqi, 3.5rem) 5% clamp(3rem, 4cqi, 4rem);
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #090e12, #090b0e);
+}
+
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, #06090d55, #080b0eee),
+    url("/site-art/signup-galaxy.webp") center / cover;
+}
+
+.heading {
+  position: relative;
+  text-align: center;
+}
+
+.heading::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  width: max(155%, 780px);
+  aspect-ratio: 1983 / 793;
+  top: 50%;
+  left: 50%;
+  transform: translate(-73.5%, -40%);
+  background: url("/site-art/books-eye-panel.webp") center / cover;
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  mask-image: radial-gradient(ellipse 25% 46% at 73.5% 40%, #0004, black 45%, transparent);
+}
+
+.eyebrow,
+.edition,
+.action {
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  font-size: 0.8rem;
+  letter-spacing: 0.32em;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  content: "";
+  height: 1px;
+  width: min(10cqi, 68px);
+  background: linear-gradient(90deg, transparent, var(--accent));
+}
+
+.eyebrow::after {
+  transform: rotate(180deg);
+}
+
+.title,
+.publisher {
+  font-family: var(--font-display), sans-serif;
+  font-size-adjust: ch-width 0.4;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.title {
+  margin: 16px 0 8px;
+  font-size: min(7.5cqi, 7.2rem);
+  line-height: 0.95;
+}
+
+.intro {
+  color: var(--accent-strong);
+  font: italic 500 clamp(1.5rem, 2.1cqi, 2rem) / 1.2 var(--font-serif), serif;
+}
+
+.editions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2cqi, 2rem);
+  max-width: 1220px;
+  margin: clamp(2rem, 2.8cqi, 2.75rem) auto 0;
+}
+
+.card {
+  --glow: 171 82 40;
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 46% minmax(0, 1fr);
+  align-items: center;
+  padding-block: clamp(1.6rem, 2.35cqi, 2.25rem);
+  border: 1px solid rgb(231 177 128 / 32%);
+  background:
+    radial-gradient(ellipse 66% 90% at 18% 48%, rgb(var(--glow) / 34%), transparent),
+    linear-gradient(115deg, #181918e6, #101316fa);
+  box-shadow: 0 20px 54px #0005;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/site-art/signup-galaxy.webp") left center / cover;
+  mix-blend-mode: luminosity;
+  opacity: 0.25;
+  mask-image: linear-gradient(90deg, black, transparent 78%);
+}
+
+.card:nth-child(2) {
+  --glow: 22 112 121;
+}
+
+.book {
+  position: relative;
+  justify-self: center;
+  height: min(51cqi, 19rem);
+  transform: perspective(900px) rotateY(-9deg);
+  box-shadow: 8px 14px 22px #000b, 2px 4px 6px #0009;
+}
+
+.book img {
+  width: auto;
+  height: 100%;
+}
+
+.book::before,
+.book::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  background: linear-gradient(90deg, #fff3, #0004 2%, #fff1 4%, transparent 10%);
+}
+
+.book::after {
+  inset: 1% auto 1% 100%;
+  width: 3%;
+  background: linear-gradient(90deg, #796c5e, #dbccaf 22%, #b2a38d 90%, #564b3d);
+  transform: skewY(18deg);
+}
+
+.details {
+  padding: 0 5cqi 0 2cqi;
+}
+
+.edition {
+  font-size: clamp(0.65rem, 2cqi, 0.8rem);
+  letter-spacing: 0.23em;
+}
+
+.publisher {
+  margin: 0.34em 0 0.65em;
+  max-width: 5em;
+  font-size: min(9cqi, 3.5rem);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9em;
+  font-size: clamp(0.76rem, 2.35cqi, 0.94rem);
+  letter-spacing: 0.16em;
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid var(--accent);
+}
+
+.card:hover,
+.card:focus-visible {
+  border-color: var(--accent-strong);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 5px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+@container page (max-width: 55rem) {
+  .page {
+    padding: 2rem 18px 2.5rem;
+  }
+
+  .title {
+    font-size: min(15.2cqi, 5.5rem);
+    margin-top: 14px;
+  }
+
+  .eyebrow {
+    font-size: 0.7rem;
+    gap: 12px;
+  }
+
+  .editions {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 550px;
+    margin-top: 1.65rem;
+  }
+
+  .card {
+    padding-block: clamp(1.15rem, 5cqi, 1.8rem);
+  }
+}
+
+@container (max-width: 21rem) {
+  .edition {
+    letter-spacing: 0.14em;
+    font-size: min(3.4cqi, 0.65rem);
+  }
+
+  .action {
+    gap: 0.5em;
+    letter-spacing: 0.12em;
+    font-size: min(4cqi, 0.75rem);
+  }
+}
