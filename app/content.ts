@@ -17,7 +17,7 @@ export const purchaseOptions = [
     publisher: "Victorious Hermit Books",
     edition: "New edition",
     href: "https://www.victorioushermitbooks.com/product-page/pneumanauts",
-    action: "Pre-order",
+    action: "Buy now",
     cover: victoriousHermitCover,
   },
   {
